@@ -14,7 +14,7 @@ public class Numbers {
         return sum;
     }
 
-    private List<Integer> getNumbers(StringsDTO strings){
+    private List<Integer> getNumbers(StringsDTO strings) {
         String[] stringArray = strings.getStrings();
         List<Integer> list = new ArrayList<Integer>();
 

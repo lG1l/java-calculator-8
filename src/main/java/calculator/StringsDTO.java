@@ -26,7 +26,10 @@ public class StringsDTO {
 
     private void checkNegative(int checkValue) {
         if (checkValue < 0) {
-            throw new IllegalArgumentException("음수가 입력되었습니다");
+            throw new IllegalArgumentException("음수가 입력되었습니다.");
+        }
+        if (checkValue == 0) {
+            throw new IllegalArgumentException("0을 입력하였습니다.");
         }
     }
 
