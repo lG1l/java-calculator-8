@@ -57,7 +57,6 @@
   * parse 메소드: 입력으로 들어온 문자열을 구분자로 나눠서 리턴
   * containsCustomDelimiter 메소드
   * getCombineDelimiter 메소드
-  * setRawString 메소드
 
 * **계산**: Numbers
   * 생성자: 문자열 배열을 숫자열 배열로 변환해서 저장

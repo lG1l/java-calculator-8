@@ -5,18 +5,15 @@ import java.util.regex.Pattern;
 public class StringParser {
     public StringsDTO parse(InputDTO input) {
         String delimiter = ",|:";
-        String rawString = input.getInput();
+        StringBuilder rawString = new StringBuilder(input.getInput());
 
-        while (containsCustomDelimiter(rawString)) {
-            int delimiterLength = delimiter.length();
-
+        while (containsCustomDelimiter(rawString.toString())) {
             delimiter = getCombineDelimiter(rawString, delimiter);
-
-            int newDelimiterLength = delimiter.length() - delimiterLength;
-            rawString = setRawString(rawString, newDelimiterLength);
         }
 
-        return new StringsDTO(rawString.split(delimiter));
+        String finalRawString = rawString.toString();
+
+        return new StringsDTO(finalRawString.split(delimiter));
     }
 
     private boolean containsCustomDelimiter(String rawString) {
@@ -28,18 +25,16 @@ public class StringParser {
         return false;
     }
 
-    private String getCombineDelimiter(String rawString, String delimiter) {
+    private String getCombineDelimiter(StringBuilder rawString, String delimiter) {
         int endIndex = rawString.indexOf("\\n");
 
         String plusDelimiter = rawString.substring(2, endIndex);
         plusDelimiter = "|" + Pattern.quote(plusDelimiter);
         delimiter = delimiter.concat(plusDelimiter);
 
-        return delimiter;
-    }
+        endIndex += 2;
+        rawString.delete(0, endIndex);
 
-    private String setRawString(String rawString, int startIndex) {
-        int endIndex = rawString.length();
-        return rawString.substring(startIndex, endIndex);
+        return delimiter;
     }
 }
