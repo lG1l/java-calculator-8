@@ -3,7 +3,7 @@ package calculator;
 public class StringsDTO {
     private String[] strings;
 
-    public StringsDTO(String[] strings){
+    public StringsDTO(String[] strings) {
         this.strings = strings;
 
         try {
@@ -30,7 +30,7 @@ public class StringsDTO {
         }
     }
 
-    public String[] getStrings(){
+    public String[] getStrings() {
         return strings;
     }
 }
