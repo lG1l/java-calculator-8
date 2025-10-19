@@ -7,5 +7,10 @@ public class RunCalculator {
 
         StringParser parser = new StringParser();
         StringsDTO strings = parser.parse(input);
+
+        Numbers numbers = new Numbers();
+        int result = numbers.getSum(strings);
+
+        console.printResult(result);
     }
 }
