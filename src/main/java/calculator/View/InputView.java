@@ -15,7 +15,7 @@ public class InputView {
     }
 
     private static void validateInput(String input) {
-        if (input == null) {
+        if (input.isEmpty()) {
             throw new IllegalArgumentException(ErrorMessage.INPUT_NULL.getMessage());
         }
     }
