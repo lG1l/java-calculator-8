@@ -1,6 +1,11 @@
 package calculator.Domain;
 
 import calculator.Constant.ErrorMessage;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class Parser {
     private String delimiter = "[,:]";
@@ -36,5 +41,23 @@ public class Parser {
         if (startIndex > endIndex) {
             throw new IllegalArgumentException(ErrorMessage.INPUT_BODY_NULL.getMessage());
         }
+    }
+
+    public List<Integer> getNumbers() {
+        List<String> splitByDelimiter = Arrays.asList(body.split(delimiter, -1));
+        try{
+            return splitByDelimiter.stream()
+                    .map((number) -> {
+                        if (Integer.parseInt(number) < 0) {
+                            throw new IllegalArgumentException();
+                        }
+                        return Integer.parseInt(number);
+                    })
+                    .collect(Collectors.toList());
+        }
+        catch (Exception exception){
+            throw new IllegalArgumentException();
+        }
+
     }
 }
