@@ -1,4 +1,4 @@
 package calculator.Domain;
 
-public class Numbers {
+public class Calculator {
 }
