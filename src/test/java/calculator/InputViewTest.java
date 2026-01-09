@@ -19,7 +19,7 @@ public class InputViewTest {
     @Test
     @DisplayName("빈문자열 입력 예외처리 테스트")
     void inputNullTest() {
-        String input = "";
+        String input = "\n";
         System.setIn(new ByteArrayInputStream(input.getBytes()));
 
         assertThatThrownBy(() -> InputView.askString())
